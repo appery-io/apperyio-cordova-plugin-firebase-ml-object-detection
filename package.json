@@ -1,0 +1,16 @@
+{
+  "name": "apperyio-cordova-plugin-firebase-ml-object-detection",
+  "version": "1.0.8",
+  "description": "Apperyio Cordova Plugin for Firebase ML",
+  "cordova": {
+    "id": "apperyio-cordova-plugin-firebase-ml-object-detection",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android"
+  ],
+  "author": "mbalyaba"
+}

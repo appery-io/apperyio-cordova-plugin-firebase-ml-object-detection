@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="apperyio-cordova-plugin-firebase-ml-object-detection" version="1.0.9" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>xApperyioMLCordovaPlugin Object Detection And Tracking</name>
+	
+    <js-module src="www/ObjectRecognizer.js" name="ObjectRecognizer">
+        <clobbers target="ApperyioMLCordovaPlugin.ObjectRecognizer"/>
+    </js-module>
+
+    <js-module src="www/ObjectDetectorOptions.js" name="ObjectDetectorOptions">
+        <clobbers target="ApperyioMLCordovaPlugin.ObjectRecognizer.ObjectDetectorOptions"/>
+    </js-module>
+
+    <platform name="android">
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="ApperyioMLCordovaPluginObjectDetection">
+                <param name="android-package" value="io.appery.mlcordovaplugin.objectdetection.ApperyioMLCordovaPlugin"/>
+            </feature>
+        </config-file>
+		
+		<config-file target="AndroidManifest.xml" parent="/manifest/application">
+			<activity 
+				android:name="io.appery.mlcordovaplugin.objectdetection.camera.CameraXLivePreviewActivity" 
+				android:exported="false" 
+				android:screenOrientation="portrait"
+				android:theme="@style/Theme.AppCompat.NoActionBar"/>
+		</config-file>
+       
+        <framework src="com.google.mlkit:object-detection:17.0.2"/>
+        <framework src="com.google.mlkit:object-detection-custom:17.0.2"/>
+        <framework src="com.google.code.gson:gson:2.8.6"/>
+		<framework src="androidx.camera:camera-camera2:1.0.2"/>
+		<framework src="androidx.camera:camera-lifecycle:1.0.2"/>
+		<framework src="androidx.camera:camera-view:1.0.0-alpha27"/>
+		<framework src="com.google.mlkit:vision-common:17.3.0"/>
+		<framework src="androidx.exifinterface:exifinterface:1.3.3"/>
+
+        <framework src="resources/build-extras.gradle" custom="true" type="gradleReference" />
+
+        <dependency version="^2.0.0" id="cordova-plugin-androidx"/>
+        <dependency version="^1.1.0" id="cordova-plugin-androidx-adapter"/>
+
+        <source-file src="src/android/ApperyioMLCordovaPlugin.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+        <source-file src="src/android/OperationCallback.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+        <source-file src="src/android/InputImageUtils.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+        <source-file src="src/android/CordovaArgumentUtils.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+        <source-file src="src/android/ObjectRecognizer.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+        <source-file src="src/android/BoundingBox.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+		<source-file src="src/android/DetectionMode.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+		<source-file src="src/android/Recognizer.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+		<source-file src="src/android/Recognizers.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection"/>
+		
+		<source-file src="src/android/camera/FileUtil.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/BitmapUtils.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/CameraImageGraphic.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/CameraXLivePreviewActivity.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/CameraXLivePreviewFragment.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/CameraXViewModel.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/Constants.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/DetectorProcessorBase.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/FrameMetadata.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/GraphicOverlay.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/OnDetectListener.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/objectdetector/ObjectDetectorProcessor.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/objectdetector/ObjectGraphic.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/ScopedExecutor.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/VisionImageProcessor.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/VisionProcessorBase.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+		<source-file src="src/android/camera/VisionProcessorFactory.java" target-dir="src/io/appery/mlcordovaplugin/objectdetection/camera"/>
+	
+		
+		<resource-file src="src/android/app/src/main/res/layout/objectdetection_live_preview.xml" target="res/layout/objectdetection_live_preview.xml" />
+		<resource-file src="src/android/app/src/main/res/drawable/object_detection_rounded_corner.xml" target="res/drawable/object_detection_rounded_corner.xml" />
+
+    </platform>
+
+    <platform name="ios">
+<!--        <hook type="after_plugin_install" src="scripts/ios/after_plugin_install.js"/> -->
+
+        <source-file src="src/ios/APRMLODPlugin+ObjectRecognizer.m" />
+        <source-file src="src/ios/APRMLODPlugin.m" />
+        <header-file src="src/ios/APRMLODPlugin.h" />
+        <header-file src="src/ios/APRMLODDetectorOptions.h" />
+
+        <header-file src="src/ios/APRMLODBaseCameraClosableViewController.h" />
+        <source-file src="src/ios/APRMLODBaseCameraClosableViewController.m" />
+        <header-file src="src/ios/APRMLODBaseCameraViewController.h" />
+        <source-file src="src/ios/APRMLODBaseCameraViewController.m" />
+        
+        <header-file src="src/ios/helpers/APRMLODImageEncoder.h" />
+        <source-file src="src/ios/helpers/APRMLODImageEncoder.m" />
+        <header-file src="src/ios/helpers/APRMLODRealDeviceOrientationObserver.h" />
+        <source-file src="src/ios/helpers/APRMLODRealDeviceOrientationObserver.m" />
+        
+        <config-file parent="/*" target="config.xml">
+            <feature name="ApperyioMLCordovaPluginObjectDetection">
+                <param name="ios-package" value="APRMLODPlugin"/>
+            </feature>
+        </config-file>
+
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/"/>
+            </config>
+            <pods use-frameworks="true">
+                <pod name="GoogleMLKit/ObjectDetection" spec="7.0.0" />
+                <pod name="GoogleMLKit/ObjectDetectionCustom" spec="7.0.0" />
+				<pod name="GoogleUtilities" spec="8.0.2"/>
+                <pod name="nanopb" spec="3.30910.0" />
+			</pods>
+        </podspec>
+    </platform>
+</plugin>

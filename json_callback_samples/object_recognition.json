@@ -1,0 +1,49 @@
+{
+  "objects" : [
+    {
+      "boundingBox" : {
+        "bottom" : 3893,
+        "top" : 2224,
+        "right" : 3023,
+        "left" : 1871
+      },
+      "labels" : [
+        {
+          "category" : 1,
+          "confidence" : 0.89453125
+        }
+      ],
+      "objectImage" : ""
+    },
+    {
+      "boundingBox" : {
+        "bottom" : 3277,
+        "top" : 2286,
+        "right" : 2001,
+        "left" : 1084
+      },
+      "labels" : [
+        {
+          "category" : 1,
+          "confidence" : 0.921875
+        }
+      ],
+      "objectImage" : ""
+    },
+    {
+      "boundingBox" : {
+        "bottom" : 3334,
+        "top" : 2394,
+        "right" : 1011,
+        "left" : 276
+      },
+      "labels" : [
+        {
+          "category" : 5,
+          "confidence" : 0.9375
+        }
+      ],
+      "objectImage" : ""
+    }
+  ]
+}
